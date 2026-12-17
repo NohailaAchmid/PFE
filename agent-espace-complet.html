@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace Agent bancaire - Maquette complète</title>
+<style>:root{--p:#1e40af;--bg:#f4f6fb;--t:#1f2937;--m:#6b7280;--b:#e5e7eb;--ok:#16a34a;--w:#d97706;--d:#dc2626}
+*{box-sizing:border-box;margin:0;font-family:system-ui,Arial,sans-serif}
+body{background:var(--bg);color:var(--t);display:flex;min-height:100vh}
+.side{width:230px;background:#0f172a;color:#cbd5e1;padding:20px 0;flex-shrink:0}
+.side h2{color:#fff;font-size:18px;padding:0 20px 20px}
+.side a{display:block;padding:10px 20px;color:inherit;text-decoration:none;font-size:14px}
+.side a.on,.side a:hover{background:#1e293b;color:#fff}
+main{flex:1;padding:24px;overflow-x:auto}
+h1{font-size:22px;margin-bottom:16px}
+h3{font-size:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.card{background:#fff;border:1px solid var(--b);border-radius:10px;padding:16px;margin-bottom:16px}
+.grid .card{margin-bottom:0}
+.card small{color:var(--m)}
+.card b{display:block;font-size:24px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--b)}
+th{color:var(--m);font-weight:600}
+.badge{padding:3px 10px;border-radius:12px;font-size:12px;color:#fff}
+.low{background:var(--ok)}.mid{background:var(--w)}.high{background:var(--d)}
+label{display:block;font-size:13px;margin:12px 0 4px;color:var(--m)}
+input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;font-size:14px}
+.btn{display:inline-block;margin-top:16px;margin-right:8px;padding:10px 18px;background:var(--p);color:#fff;border:0;border-radius:8px;cursor:pointer;font-size:14px;text-decoration:none}
+.btn.alt{background:#fff;color:var(--p);border:1px solid var(--p)}
+.btn.red{background:var(--d)}
+.center{margin:auto;width:360px;max-width:92%}
+.bar{height:14px;background:var(--p);border-radius:4px;margin:6px 0 12px}
+.alert{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px;border-radius:8px;margin-bottom:16px;font-size:14px}
+@media(max-width:700px){body{flex-direction:column}.side{width:100%}}
+
+:root{--p:#e8590c}
+.side{background:#1f2937}
+.side h2{line-height:1.3}
+.side h2 small{font-weight:400;color:#f59f6b;font-size:12px}
+.side a.on{background:#e8590c;color:#fff}
+.wrap{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid var(--b);padding:12px 24px;font-size:14px}
+.top span{margin-left:16px}
+.pill{background:var(--d);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.tl{border-left:2px solid var(--b);padding-left:14px}
+.tl p{margin-bottom:12px;font-size:14px}
+.tl small{color:var(--m);display:block}
+.tabs{margin-bottom:12px;border-bottom:1px solid var(--b)}
+.tabs a{display:inline-block;padding:8px 14px;border-bottom:2px solid transparent;font-size:14px;color:var(--m);text-decoration:none}
+.tabs a.on{color:var(--p);border-color:var(--p)}
+.row{display:flex;gap:12px;margin-bottom:12px}
+.row>*{flex:1}
+.gray{background:#6b7280}
+.btn.sm{padding:5px 10px;margin:0 4px 0 0;font-size:12px}
+tr.sel{background:#fff7ed}
+@media(max-width:900px){.two{grid-template-columns:1fr}.row{flex-direction:column}}
+
+.view{display:none}.view.on{display:block}</style></head>
+<body>
+<nav class="side"><h2>Back-office<br><small>Agent bancaire</small></h2><a href="#dashboard" data-v="dashboard">Tableau de bord</a><a href="#alertes" data-v="alertes">Alertes</a><a href="#investigations" data-v="investigations">Investigations</a><a href="#transactions" data-v="transactions">Transactions</a><a href="#fiche-client" data-v="fiche-client">Fiche client</a><a href="#demandes" data-v="demandes">Demandes clients</a><a href="#signalements" data-v="signalements">Signalements</a><a href="#statistiques" data-v="statistiques">Statistiques</a><a href="#profil" data-v="profil">Profil</a><a href="#">Déconnexion</a></nav>
+<div class="wrap">
+<header class="top"><b>Surveillance des fraudes</b><div>Notifications <span class="pill" style="margin:0">3</span><span>Youssef A. · Agent</span></div></header>
+<main>
+<section class="view" id="v-dashboard">
+  <h1>Tableau de bord opérationnel</h1>
+  <div class="grid">
+    <div class="card"><small>Alertes à traiter</small><b>12</b></div>
+    <div class="card"><small>En cours d'analyse</small><b>5</b></div>
+    <div class="card"><small>Traitées aujourd'hui</small><b>9</b></div>
+    <div class="card"><small>Délai moyen</small><b>1 h 55</b></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Alertes prioritaires</h3>
+      <table><tr><th>Réf.</th><th>Client</th><th>Montant</th><th>Niveau</th><th></th></tr>
+      <tr><td>TX-1042</td><td>Sara M.</td><td>4 500,00</td><td><span class="badge high">Élevé</span></td><td><a class="btn sm" href="#alertes">Traiter</a></td></tr>
+      <tr><td>TX-1040</td><td>Omar B.</td><td>9 800,00</td><td><span class="badge high">Élevé</span></td><td><a class="btn sm" href="#alertes">Traiter</a></td></tr>
+      <tr><td>TX-1038</td><td>Karim L.</td><td>1 200,00</td><td><span class="badge mid">Moyen</span></td><td><a class="btn sm" href="#alertes">Traiter</a></td></tr></table>
+    </div>
+    <div class="card"><h3>Notifications</h3>
+      <div class="tl"><p>Nouvelle alerte TX-1042<small>il y a 5 min</small></p>
+      <p>Investigation INV-07 affectée<small>il y a 1 h</small></p>
+      <p>Demande de chéquier à traiter<small>il y a 2 h</small></p></div>
+    </div>
+  </div>
+  <div class="card"><h3>Mes statistiques de la semaine</h3>
+    Alertes traitées<div class="bar" style="width:75%"></div>
+    Fraudes confirmées<div class="bar" style="width:25%"></div>
+    Fausses alertes<div class="bar gray" style="width:40%"></div>
+  </div>
+</section>
+<section class="view" id="v-alertes">
+  <h1>Alertes de fraude</h1>
+  <div class="row">
+    <select><option>Tous les niveaux</option><option>Élevé</option><option>Moyen</option></select>
+    <select><option>Tous les statuts</option><option>Nouvelle</option><option>En cours</option><option>Clôturée</option></select>
+    <input type="text" placeholder="Rechercher une référence ou un client">
+  </div>
+  <div class="two">
+    <div class="card">
+      <table><tr><th>Réf.</th><th>Client</th><th>Montant</th><th>Score</th><th>Niveau</th><th>Statut</th></tr>
+      <tr class="sel"><td>TX-1042</td><td>Sara M.</td><td>4 500,00</td><td>0,91</td><td><span class="badge high">Élevé</span></td><td>Nouvelle</td></tr>
+      <tr><td>TX-1040</td><td>Omar B.</td><td>9 800,00</td><td>0,87</td><td><span class="badge high">Élevé</span></td><td>Nouvelle</td></tr>
+      <tr><td>TX-1038</td><td>Karim L.</td><td>1 200,00</td><td>0,58</td><td><span class="badge mid">Moyen</span></td><td>En cours</td></tr>
+      <tr><td>TX-1031</td><td>Nadia K.</td><td>750,00</td><td>0,52</td><td><span class="badge mid">Moyen</span></td><td>Clôturée</td></tr></table>
+    </div>
+    <div class="card">
+      <h3>Alerte TX-1042</h3>
+      <p style="font-size:14px;line-height:1.8">Client : Sara M. (compte ****3321)<br>Type : virement · Canal : web · 02h14<br>Montant : 4 500 MAD vers Ahmed B.<br>Score : <b style="display:inline">0,91</b> · Modèle v1.2<br>Motif : montant 6 fois supérieur à la moyenne du client, heure inhabituelle</p>
+      <label>Observation</label><input type="text" placeholder="Ajouter un commentaire...">
+      <a class="btn alt" href="#investigations">Ouvrir une investigation</a>
+      <a class="btn red" href="#">Confirmer la fraude</a>
+      <a class="btn" href="#">Fausse alerte</a>
+      <a class="btn alt" href="#">Bloquer la carte</a>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-investigations">
+  <h1>Investigations</h1>
+  <div class="two">
+    <div class="card">
+      <table><tr><th>N°</th><th>Alerte</th><th>Agent</th><th>Ouverte le</th><th>Statut</th></tr>
+      <tr class="sel"><td>INV-07</td><td>TX-1042</td><td>Youssef A.</td><td>15/12/2026</td><td>En cours</td></tr>
+      <tr><td>INV-06</td><td>TX-1029</td><td>Youssef A.</td><td>13/12/2026</td><td>Fraude confirmée</td></tr>
+      <tr><td>INV-05</td><td>TX-1017</td><td>Imane R.</td><td>10/12/2026</td><td>Fausse alerte</td></tr></table>
+    </div>
+    <div class="card">
+      <h3>INV-07 · TX-1042</h3>
+      <div class="tl">
+        <p>Investigation ouverte<small>15/12 09:12 · Youssef A.</small></p>
+        <p>Le bénéficiaire n'est pas dans l'historique du client.<small>15/12 09:20 · Youssef A.</small></p>
+        <p>Appel au client : opération non reconnue.<small>15/12 09:41 · Youssef A.</small></p>
+      </div>
+      <label>Nouvelle observation</label><input type="text" placeholder="Ajouter un commentaire...">
+      <a class="btn" href="#">Ajouter</a>
+      <a class="btn red" href="#">Fraude confirmée</a>
+      <a class="btn alt" href="#">Fausse alerte</a>
+      <a class="btn alt" href="#">Clôturer</a>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-transactions">
+  <h1>Transactions</h1>
+  <div class="card">
+    <div class="row">
+      <input type="date"><input type="date">
+      <select><option>Tous les types</option><option>Virement</option><option>Facture</option><option>Recharge</option><option>Paiement carte</option></select>
+      <select><option>Tous les canaux</option><option>Web</option><option>Mobile</option><option>GAB</option></select>
+      <input type="number" placeholder="Montant min.">
+    </div>
+    <a class="btn sm" href="#">Filtrer</a>
+    <table style="margin-top:12px">
+      <tr><th>Réf.</th><th>Date</th><th>Client</th><th>Type</th><th>Canal</th><th>Montant</th><th>Risque</th><th>Statut</th></tr>
+      <tr><td>TX-1042</td><td>15/12 02:14</td><td>Sara M.</td><td>Virement</td><td>Web</td><td>4 500,00</td><td><span class="badge high">Élevé</span></td><td>En vérification</td></tr>
+      <tr><td>TX-1041</td><td>14/12 18:30</td><td>Omar B.</td><td>Paiement carte</td><td>Mobile</td><td>320,00</td><td><span class="badge low">Faible</span></td><td>Exécutée</td></tr>
+      <tr><td>TX-1038</td><td>14/12 11:05</td><td>Karim L.</td><td>Virement</td><td>Web</td><td>1 200,00</td><td><span class="badge mid">Moyen</span></td><td>Exécutée</td></tr>
+      <tr><td>TX-1036</td><td>13/12 16:45</td><td>Nadia K.</td><td>Facture</td><td>Mobile</td><td>210,00</td><td><span class="badge low">Faible</span></td><td>Exécutée</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:13px;color:#6b7280">Page 1 / 24 · 10 lignes par page</p>
+  </div>
+</section>
+<section class="view" id="v-fiche-client">
+  <h1>Fiche client · Sara M.</h1>
+  <div class="row">
+    <input type="text" placeholder="Rechercher un client (nom, email, n° de compte)">
+    <a class="btn sm" style="flex:0 0 auto;align-self:center" href="#">Rechercher</a>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Informations (consultation)</h3>
+      <p style="font-size:14px;line-height:1.9">Nom : Sara M.<br>Email : s***@exemple.com<br>Téléphone : 06 ** ** 12 34<br>Statut : <span class="badge low">Actif</span><br>Client depuis : 03/2024<br>Dernière connexion : 15/12/2026 · Appareil habituel</p></div>
+    <div class="card"><h3>Résumé risque</h3>
+      <p style="font-size:14px;line-height:1.9">Alertes (12 mois) : 3<br>Fraudes confirmées : 1<br>Fausses alertes : 2<br>Alerte ouverte : <a href="#alertes">TX-1042</a></p></div>
+  </div>
+  <div class="card"><h3>Comptes et cartes</h3>
+    <table><tr><th>Compte</th><th>Type</th><th>Solde</th><th>Carte</th><th>Statut</th></tr>
+    <tr><td>****3321</td><td>Courant</td><td>12 450,00</td><td>****4821</td><td>Active</td></tr>
+    <tr><td>****7710</td><td>Épargne</td><td>30 000,00</td><td>-</td><td>Actif</td></tr></table></div>
+  <div class="card"><h3>Dernières transactions</h3>
+    <table><tr><th>Réf.</th><th>Date</th><th>Type</th><th>Montant</th><th>Risque</th></tr>
+    <tr><td>TX-1042</td><td>15/12 02:14</td><td>Virement</td><td>4 500,00</td><td><span class="badge high">Élevé</span></td></tr>
+    <tr><td>TX-0998</td><td>10/12 12:05</td><td>Facture</td><td>320,00</td><td><span class="badge low">Faible</span></td></tr></table></div>
+</section>
+<section class="view" id="v-demandes">
+  <h1>Demandes clients</h1>
+  <div class="tabs"><a class="on" href="#">Ouverture de compte (3)</a><a href="#">Chéquier (2)</a><a href="#">Opposition carte (1)</a></div>
+  <div class="card">
+    <table>
+      <tr><th>N°</th><th>Client</th><th>Type demandé</th><th>Date</th><th>Statut</th><th>Action</th></tr>
+      <tr><td>DEM-212</td><td>Sara M.</td><td>Compte épargne</td><td>15/12/2026</td><td>En attente</td><td><a class="btn sm" href="#">Approuver</a><a class="btn sm red" href="#">Refuser</a></td></tr>
+      <tr><td>DEM-209</td><td>Omar B.</td><td>Compte courant</td><td>14/12/2026</td><td>En attente</td><td><a class="btn sm" href="#">Approuver</a><a class="btn sm red" href="#">Refuser</a></td></tr>
+      <tr><td>DEM-203</td><td>Nadia K.</td><td>Compte épargne</td><td>12/12/2026</td><td><span class="badge low">Approuvée</span></td><td>-</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Opposition de carte DEM-215</h3>
+    <p style="font-size:14px;line-height:1.7">Client : Karim L. · Carte ****4821 · Motif : vol<br>Statut de la carte : opposée (définitif)</p>
+    <a class="btn" href="#">Confirmer et émettre une nouvelle carte</a>
+  </div>
+</section>
+<section class="view" id="v-signalements">
+  <h1>Signalements des clients</h1>
+  <div class="two">
+    <div class="card">
+      <table><tr><th>N°</th><th>Client</th><th>Transaction</th><th>Date</th><th>Statut</th></tr>
+      <tr class="sel"><td>SIG-31</td><td>Sara M.</td><td>TX-1042</td><td>15/12/2026</td><td>Reçu</td></tr>
+      <tr><td>SIG-30</td><td>Omar B.</td><td>TX-1033</td><td>14/12/2026</td><td>En traitement</td></tr>
+      <tr><td>SIG-28</td><td>Nadia K.</td><td>TX-1019</td><td>11/12/2026</td><td>Résolu</td></tr></table>
+    </div>
+    <div class="card">
+      <h3>SIG-31</h3>
+      <p style="font-size:14px;line-height:1.7">Client : Sara M.<br>Transaction : TX-1042 · 4 500 MAD<br>Motif : « Je ne reconnais pas cette opération. »<br>Alerte liée : <a href="#alertes">TX-1042</a></p>
+      <label>Statut</label>
+      <select><option>Reçu</option><option>En traitement</option><option>Résolu</option><option>Rejeté</option></select>
+      <label>Réponse au client</label><input type="text" placeholder="Votre réponse...">
+      <a class="btn" href="#">Envoyer</a>
+      <a class="btn alt" href="#investigations">Ouvrir une investigation</a>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-statistiques">
+  <h1>Mes statistiques de traitement</h1>
+  <div class="row"><select><option>Ce mois</option><option>Cette semaine</option><option>3 derniers mois</option></select><span></span><span></span></div>
+  <div class="grid">
+    <div class="card"><small>Alertes traitées</small><b>126</b></div>
+    <div class="card"><small>Fraudes confirmées</small><b>31</b></div>
+    <div class="card"><small>Fausses alertes</small><b>28 (22 %)</b></div>
+    <div class="card"><small>Délai moyen</small><b>1 h 55</b></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Alertes traitées par semaine</h3>
+      S1<div class="bar" style="width:55%"></div>
+      S2<div class="bar" style="width:70%"></div>
+      S3<div class="bar" style="width:85%"></div>
+      S4<div class="bar" style="width:60%"></div></div>
+    <div class="card"><h3>Répartition par résultat</h3>
+      Fraude confirmée<div class="bar" style="width:25%"></div>
+      Fausse alerte<div class="bar gray" style="width:22%"></div>
+      Clôturée sans suite<div class="bar gray" style="width:53%"></div></div>
+  </div>
+  <div class="card"><h3>Investigations</h3>
+    <table><tr><th>Ouvertes</th><th>En cours</th><th>Clôturées</th><th>Durée moyenne</th></tr>
+    <tr><td>34</td><td>5</td><td>29</td><td>1 j 4 h</td></tr></table></div>
+</section>
+<section class="view" id="v-profil">
+  <h1>Mon profil</h1>
+  <div class="row" style="align-items:flex-start">
+    <div class="card"><h3>Informations personnelles</h3>
+      <label>Nom complet</label><input type="text" value="Youssef A.">
+      <label>Email</label><input type="email" value="youssef@banque.ma">
+      <label>Téléphone</label><input type="text" value="06 12 34 56 78">
+      <label>Rôle</label><input type="text" value="Agent bancaire" disabled>
+      <a class="btn" href="#">Enregistrer</a></div>
+    <div class="card"><h3>Modifier le mot de passe</h3>
+      <label>Mot de passe actuel</label><input type="password">
+      <label>Nouveau mot de passe</label><input type="password">
+      <label>Confirmer le nouveau mot de passe</label><input type="password">
+      <a class="btn" href="#">Modifier</a></div>
+  </div>
+</section>
+</main></div>
+<script>
+const views=[...document.querySelectorAll(".view")],links=[...document.querySelectorAll(".side a[data-v]")];
+function show(){let h=location.hash.slice(1)||"dashboard";if(!document.getElementById("v-"+h))h="dashboard";
+views.forEach(v=>v.classList.toggle("on",v.id==="v-"+h));links.forEach(a=>a.classList.toggle("on",a.dataset.v===h));window.scrollTo(0,0);}
+addEventListener("hashchange",show);show();
+</script>
+</body></html>
